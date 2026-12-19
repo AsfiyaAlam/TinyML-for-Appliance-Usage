@@ -1,0 +1,22 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/.iai_project/bin/python",
+    "python.terminal.activateEnvironment": true,
+    "terminal.integrated.env.linux": {
+        "PLATFORMIO_CORE_DIR": "${workspaceFolder}/.tools/platformio"
+    },
+    "files.exclude": {
+        ".iai_project": true,
+        ".pio": true,
+        ".tools": true,
+        ".local": true,
+        "data/raw": true,
+        "platformio.local.ini": true,
+        ".ruff_cache": true,
+        ".agents": true,
+        ".aws": true,
+        ".codex": true,
+        "**/__pycache__": true,
+        ".vscode/c_cpp_properties.json": true,
+        ".vscode/launch.json": true
+    }
+}

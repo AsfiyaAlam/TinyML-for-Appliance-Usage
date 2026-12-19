@@ -1,0 +1,1 @@
+prediction_id,opportunity_id,timestamp,expires_at,appliance,recommended,model_version,data_source,score,threshold,action_id

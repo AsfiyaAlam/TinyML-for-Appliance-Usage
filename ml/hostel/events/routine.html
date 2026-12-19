@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hostel room · Routine review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#163438;font:15px/1.48 system-ui,sans-serif}main{max-width:1220px;margin:auto;padding:26px}
+h1,h2,h3,p{margin:0}h1{font-size:34px;letter-spacing:-1.5px}h2{font-size:21px;letter-spacing:-.6px}h3{font-size:16px}p,small{color:#4c6569}small{font-size:13px}
+header,article,section{border:1px solid #dce4df;border-radius:18px;background:white;padding:22px;margin-bottom:16px}
+header{background:#113d41;color:white;padding:22px 28px}header p{color:#cae4df}header small{color:#bce99f;font-weight:650;letter-spacing:1.4px}
+.flex,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{justify-content:start;font-size:13px;margin:14px 0 4px;gap:20px}nav i{display:inline-block;width:17px;height:9px;margin-right:6px;border-radius:4px}
+.grid,.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}.stats{grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stats div{background:white;border:1px solid #dae3df;border-radius:14px;padding:14px 17px}.stats b{display:block;font-size:24px;letter-spacing:-1px}
+article{min-width:0}button,select{font:inherit;color:#133e42;background:#f6f9f7;padding:8px 12px;border:1px solid #cadbd5;border-radius:9px;cursor:pointer}button:hover{background:#dcf2ec}
+svg{width:100%;display:block;overflow:visible}svg text{fill:#415c63;font:13px system-ui}svg .bold{font-weight:700;fill:#183c42}svg [data-i]{cursor:pointer}svg [data-i]:hover{opacity:.74}
+.sc{overflow-x:auto;padding:4px 0}.wide{min-width:840px}
+#tip{position:fixed;z-index:10;pointer-events:none;padding:9px 13px;white-space:pre-line;background:#123237;color:white;font-size:14px;border-radius:9px;box-shadow:0 4px 18px #0002;max-width:295px}
+#facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#facts span{background:#eef4f1;color:#214747;border-radius:6px;padding:5px 9px;font-size:13px}
+table{width:100%;font-size:14px;border-collapse:collapse;text-align:left;margin-top:12px}td,th{border-top:1px solid #e5ebe6;padding:6px}summary{cursor:pointer;color:#126a65;font-weight:bold;margin-top:14px}
+#detail{scroll-margin:12px}.hint{margin-top:8px;font-size:14px}footer{color:#4c6569;padding-bottom:22px}a{color:#116a62}
+@media(max-width:780px){main{padding:10px}.grid{grid-template-columns:1fr;gap:0}.stats{grid-template-columns:1fr 1fr}article,section,header{padding:14px}.stats div{padding:9px}.stats b{font-size:21px}h1{font-size:27px}.grid svg{min-width:420px}}
+@media print{main{padding:0}.wide{min-width:0}.sc{overflow:visible}section,article{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+<main>
+<header class="flex"><div><small>SHARED ROOM &nbsp; / &nbsp; SYNTHETIC DATA</small><h1>Does this look like your week?</h1><p>7 September – 29 November 2026 · 84 days · Three students · Karachi time</p></div><div>432 appliance starts<br>12,640 recorded events</div></header>
+<div class="stats" id="stats"></div>
+<section>
+<div class="flex"><div><h2>One week in the room</h2><p>Bars show time on. Each dot marks a short kettle session. Select a day for details.</p></div>
+<div class="flex"><button id="prev" aria-label="Previous week">←</button><select id="week" aria-label="Week"></select><button id="next" aria-label="Next week">→</button></div></div>
+<nav><span><i style="background:#e8a01e"></i>Light</span><span><i style="background:#067f79"></i>Charger</span><span style="color:#ae3845">● &nbsp;Kettle</span><span>┆ Leave / return</span><span>▧ Roommate charging</span></nav>
+<div class="sc"><div class="wide" id="timeline"></div></div>
+<small>Class slot and weekend status refer to you. Overnight sessions continue on the following row. Hover or tap marks for times.</small>
+</section>
+<section id="detail"><div class="flex"><h2 id="date"></h2><select id="day" aria-label="Day"></select></div>
+<div id="facts"></div>
+<div class="sc"><div class="wide" id="signals"></div></div>
+<small>PIR pulses and forecast opportunities are grouped into 15-minute bins for display only. A quiet PIR cannot confirm an empty room.</small>
+<details open><summary>Appliance sessions and starters</summary><div id="list"></div></details></section>
+<section><div class="flex"><div><h2>When does each appliance start?</h2><p>Each bar counts starts in a half hour, across the selected days. Hover for exact counts.</p></div>
+<select id="filter" aria-label="Compare schedules"><option value="all">All 84 days</option><option value="first">First slot</option><option value="second">Second slot</option><option value="weekend">Weekend in hostel</option><option value="away">Saturday away</option><option value="return">Sunday return</option></select></div>
+<div class="sc"><div id="hours" class="wide"></div></div><p id="filterNote"></p></section>
+<div class="grid">
+<article><h2>Morning charging by class slot</h2><p>Each point is one of your charging starts. The line marks planned departure.</p><div class="sc" id="am"></div><p id="amNote" class="hint"></p></article>
+<article><h2>How soon after getting back?</h2><p>Time from your simulated evening return to plugging in your phone on class days.</p><div class="sc" id="pm"></div><p id="pmNote" class="hint"></p></article>
+<article><h2>Morning kettle routine</h2><p>Each square is a class day. Select one to check its timeline. Labels come from the scenario.</p><div class="sc" id="kettle"></div><p class="hint" id="kNote"></p></article>
+<article><h2>When did the light go off?</h2><p>Each dot follows one evening session across midnight. The last session has no recorded end.</p><div class="sc" id="lights"></div><p class="hint" id="lNote"></p></article>
+</div>
+<section><h2>What to check against real life</h2><p id="bias"></p><p class="hint">The calendar and identities A (you), B and C come from the simulator. The physical sensors cannot identify people. A reminder due means the scheduled check found no kettle start since 04:00. It does not establish that water boiled or that a notification was received.</p></section>
+<footer>Sources · events.csv · opportunities.csv · reminder_checks.csv · scenario.csv · switch_events.csv<br>All times use local 24-hour notation. The summary cards cover class days. The week and day selectors change the timeline only.</footer>
+</main><div id="tip" hidden></div>
+<script>
+const days=__DAYS__;
+const $=id=>document.getElementById(id), set=(id,t)=>$(id).textContent=t;
+const names={light:'Light',charger:'Charger',kettle:'Kettle'},colors={light:'#e8a01e',charger:'#067f79',kettle:'#c74955'},slots={first:'First slot',second:'Second slot',away:'Away',return:'Return',weekend:'Weekend'};
+const time=m=>m==null?'—':String(Math.floor((m+1440)%1440/60)).padStart(2,'0')+':'+String((m+1440)%60).padStart(2,'0');
+const date=i=>['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i%7]+' '+days[i].date.slice(-2)+' '+['Sep','Oct','Nov'][Number(days[i].date.slice(5,7))-9];
+const attr=(t,i)=>' data-tip="'+t+'" '+(i==null?'':'data-i="'+i+'"');
+const svg=(w,h,data)=>'<svg viewBox="0 0 '+w+' '+h+'">'+data+'</svg>';
+const label=(x,y,s,align='start',bold=false)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" class="'+(bold?'bold':'')+'">'+s+'</text>';
+const rect=(x,y,w,h,c,a='',r=3)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" '+a+'/>';
+const dot=(x,y,r,c,a)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" '+a+'/>';
+const line=(x,y,X,Y,c='#dbe6e3',dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-dasharray="'+dash+'"/>';
+const startX=155, X=m=>startX+m*920/1440;
+function axes(height){
+ let s='';for(let h=0;h<=24;h+=2)s+=line(X(h*60),28,X(h*60),height)+label(X(h*60),18,String(h).padStart(2,'0')+':00','middle');
+ return s
+}
+const owner=u=>u=='A'?'You':'Roommate '+u;
+function range(i,a,b){return (a<0?'Previous day ':'')+time(a)+' – '+(i==83&&b==1440?'open at end':time(b)+(b>=1440?' next day':''))}
+function info(i,k,a,b,u){return date(i)+' · '+names[k]+' · '+owner(u)+'&#10;'+range(i,a,b)}
+const classes=days.filter(d=>d.plan);
+days.forEach((d,i)=>{
+ d.i=i;
+ d.morning=d.sessions.find(([k,a,b,u])=>k=='charger'&&u=='A'&&a>=0&&a<720);
+ d.eve=d.sessions.find(([k,a,b,u])=>k=='charger'&&u=='A'&&d.back!=null&&a>=d.back);
+ d.delay=d.eve?d.eve[1]-d.back:Infinity;
+ d.bed=d.sessions.find(([k,a])=>k=='light'&&a>=960)?.[2]
+});
+const n=(arr,fn)=>arr.filter(fn).length;
+const stats=[
+ [n(classes,d=>d.morning&&d.leave-d.morning[1]>=60&&d.leave-d.morning[1]<=120),'Charged 1–2 h before leaving'],
+ [n(classes,d=>d.delay<=5),'Plugged in within 5 min of return'],
+ [n(classes,d=>d.lit),'Light already on at return'],
+ [n(classes,d=>d.reminder),'Kettle reminders due']];
+$('stats').innerHTML=stats.map(([a,t])=>'<div><b>'+a+' / '+classes.length+'</b><small>'+t+'</small></div>').join('');
+let selected=0;
+for(let w=0;w<12;w++)$('week').add(new Option('Week '+(w+1)+' · '+date(7*w).slice(4),w));
+days.forEach((d,i)=>$('day').add(new Option(date(i)+' · '+slots[d.slot],i)));
+function show(i){
+ selected=i;const w=Math.floor(i/7),d=days[i];$('week').value=w;$('day').value=i;
+ $('prev').disabled=w==0;$('next').disabled=w==11;
+ let s='<defs><pattern id="stripe" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#08756b"/><path d="M0 5L5 0" stroke="#a5ded6" stroke-width="2"/></pattern></defs>';
+ for(let j=w*7;j<w*7+7;j++)s+=rect(0,28+j%7*56,1100,54,j==i?'#dff2ea':j%7>4?'#f6f2e9':'#f6f8f7');
+ s+=axes(418);
+ for(let j=w*7;j<w*7+7;j++){
+ const z=days[j],y=28+j%7*56;
+ s+='<g data-i="'+j+'">'+rect(0,y,1100,54,'transparent')+label(14,y+21,date(j),'start',true)+label(14,y+40,slots[z.slot]);
+ for(const [k,a,b,u] of z.sessions){
+ let x=X(Math.max(a,0)),end=X(Math.min(b,1440)),tip=attr(info(j,k,a,b,u),j);
+ s+=k==='kettle'?dot(x,y+43,5,colors[k],tip):rect(x,y+(k==='light'?7:22),Math.max(2,end-x),11,k==='charger'&&u!='A'?'url(#stripe)':colors[k],tip)}
+ for(let [m,t] of [[z.leave,'Leave'],[z.back,'Return']])if(m!=null)s+=line(X(m),y+2,X(m),y+51,'#1e3543','3 3')+rect(X(m)-2,y,4,50,'transparent',attr(t+' '+time(m),j));
+ s+='</g>'
+ }
+ $('timeline').innerHTML=svg(1100,422,s);
+ set('date',date(i)+' · '+slots[d.slot]);
+ $('facts').innerHTML=['Plan '+time(d.plan),'Left '+time(d.leave),'Back '+time(d.back),'B left '+time(d.B),'C woke '+time(d.C),'Kettle '+d.boil.replace('_',' '),...(d.reminder?['Reminder due '+time(d.plan-20)]:[])].map(f=>'<span>'+f+'</span>').join('');
+ s=axes(205)+label(12,50,'Darkness')+label(12,102,'PIR pulses')+label(12,171,'Opportunities');
+ for(let [a,b] of d.dark)s+=rect(X(Math.max(0,a)),36,X(Math.min(b,1440))-X(Math.max(0,a)),18,'#414a74',attr(range(i,a,b)));
+ for(let [arr,y,c] of [[d.pir,126,'#267db1'],[d.opp,199,'#965fa6']]){
+ const max=Math.max(...days.flatMap(r=>arr===d.pir?r.pir:r.opp));
+ s+=line(startX,y,X(1440),y)+label(12,y-5,'0 – '+max+' per bin');
+ arr.forEach((v,j)=>{if(v)s+=rect(X(j*15),y-56*v/max,8.4,56*v/max,c,attr(time(j*15)+' · '+v+' in 15 min'),1)})}
+ $('signals').innerHTML=svg(1100,210,s);
+ $('list').innerHTML='<table><tr><th>Device</th><th>Starter</th><th>On → off</th><th>Duration</th></tr>'+d.sessions.map(([k,a,b,u])=>'<tr><td>'+names[k]+'</td><td>'+owner(u)+'</td><td>'+range(i,a,b)+'</td><td>'+(i===83&&b===1440?'Open':(b-a)+' min')+'</td></tr>').join('')+'</table>';
+}
+$('prev').onclick=()=>show(selected-7);$('next').onclick=()=>show(selected+7);
+$('day').onchange=e=>show(+e.target.value);$('week').onchange=e=>show(7*e.target.value+selected%7);
+function hours(){
+ const group=days.filter(d=>$('filter').value=='all'||d.slot==$('filter').value);
+ let s=axes(245),r=0;
+ const groups=Object.keys(names).map(k=>group.flatMap(d=>d.sessions.filter(([x,a])=>x==k&&a>=0)));
+ const bins=groups.map(g=>Array.from({length:48},(_,i)=>n(g,a=>Math.floor(a[1]/30)==i)));
+ const max=Math.max(1,...bins.flat());
+ for(let k of Object.keys(names)){
+ let y=95+r*74;
+ s+=label(12,y-32,names[k],'start',true)+label(12,y-12,groups[r].length+' starts')+line(startX,y,X(1440),y);
+ bins[r].forEach((v,i)=>{if(v)s+=rect(X(i*30)+1,y-60*v/max,17,60*v/max,colors[k],attr(names[k]+' · '+time(i*30)+' – '+time(i*30+30)+' · '+v+' starts'))});
+ r++}
+ $('hours').innerHTML=svg(1100,250,s);set('filterNote',group.length+' days · '+n(groups[1],a=>a[3]!='A')+' roommate charging sessions · Shared vertical scale, 0 to '+max+' starts.')
+}
+$('filter').onchange=hours;
+function compare(){
+ let s='';
+ for(let h=5;h<=10;h++)s+=line(90+78*(h-5),28,90+78*(h-5),184)+label(90+78*(h-5),19,h+':00','middle');
+ ['first','second'].forEach((slot,j)=>{
+ let z=classes.filter(d=>d.slot==slot),y=65+78*j,x=m=>90+1.3*(m-300),p=z[0].plan;
+ s+=label(4,y,slots[slot],'start',true)+label(4,y+18,n(z,d=>d.morning)+' / '+z.length)+line(x(p),y-31,x(p),y+30,'#bf483a','4 2')+label(x(p),y+44,time(p),'middle');
+ z.filter(d=>d.morning).forEach((d,h)=>s+=dot(x(d.morning[1]),y-24+8*(h%7),4,'#067f79',attr(date(d.i)+' · '+time(d.morning[1])+' · '+(d.leave-d.morning[1])+' min before leaving',d.i)))});
+ $('am').innerHTML=svg(510,202,s);set('amNote','The morning charging window shifts with the timetable. Three class mornings have no personal charge.');
+ s='';
+ ['1–5 min','6–15 min','16–30 min','No charge'].forEach((t,j)=>{
+ let v=n(classes,d=>d.delay>[0,5,15,30][j]&&d.delay<=[5,15,30,Infinity][j]),y=18+j*47;
+ s+=label(4,y+18,t)+rect(100,y,362,25,'#eff3f1')+rect(100,y,v/60*362,25,'#067f79')+label(478,y+18,v,'start',true)
+ });
+ $('pm').innerHTML=svg(510,202,s);
+ set('pmNote',n(classes,d=>d.lit)+' returns to a lit room. The remaining '+n(classes,d=>!d.lit)+' returns occurred at or before switch-on.');
+ s='';for(let w=0;w<12;w++)s+=label(72+w*37,21,w+1,'middle');
+ for(let i=0;i<5;i++)s+=label(4,48+i*30,['Mon','Tue','Wed','Thu','Fri'][i]);
+ for(let d of classes)s+=rect(56+37*Math.floor(d.i/7),30+d.i%7*30,32,24,({usual:'#17877b',late:'#e8a01e',missed:'#c74955'})[d.boil],attr(date(d.i)+' · '+d.boil+' · Left '+time(d.leave),d.i));
+ $('kettle').innerHTML=svg(510,185,s);
+ $('kNote').innerHTML='<b style="color:#067f79">46 usual</b> · <b style="color:#956000">7 late</b> · <b style="color:#ae3845">7 missed</b> across weeks 1–12. The 20-minute check flagged all 14 late or missed mornings in this simulation.';
+ s='';for(let h=23;h<=27;h++){let y=165-(h-23)*37;s+=label(4,y+4,time(h*60))+line(56,y,495,y,h===24?'#394a5c':'#dae4e2')}
+ for(let w=0;w<12;w++)s+=label(72+w*37,188,w+1,'middle');
+ for(let d of days.slice(0,-1))s+=dot(56+5.25*d.i,165-(d.bed/60-23)*37,3.6,'#cd7c00',attr(date(d.i)+' · Light off '+time(d.bed),d.i));
+ $('lights').innerHTML=svg(510,202,s);set('lNote',n(days.slice(0,-1),d=>d.bed>1440)+' of 83 completed evening sessions ended after midnight. Weeks run left to right.');
+ set('bias','Every evening has a light start. All 74 of your simulated evening charges last 1–2 hours. Only '+n(days,d=>d.slot=='away'&&d.sessions.some(([k,a,b,u])=>k=='charger'&&u!='A'))+' of 5 Saturdays away has a borrowed charger session. Compare those patterns with your room, especially unusually short charges, late returns and days nobody switches on the light.');
+}
+document.addEventListener('click',e=>{const m=e.target.closest('[data-i]');if(m){const fromWeek=m.closest('#timeline');show(+m.dataset.i);$('tip').hidden=true;if(!fromWeek)$('detail').scrollIntoView({block:'start'})}});
+document.addEventListener('pointermove',e=>{const mark=e.target.closest('[data-tip]'),t=$('tip');t.hidden=!mark;if(mark){t.textContent=mark.dataset.tip;t.style.left=Math.max(3,Math.min(innerWidth-t.offsetWidth-6,e.clientX+12))+'px';t.style.top=Math.max(4,Math.min(innerHeight-t.offsetHeight-6,e.clientY+15))+'px'}});
+window.addEventListener('scroll',()=>$('tip').hidden=true);
+show(0);hours();compare();
+</script></html>

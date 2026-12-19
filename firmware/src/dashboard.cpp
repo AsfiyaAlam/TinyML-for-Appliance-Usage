@@ -1,0 +1,10 @@
+#define HOME_DASHBOARD
+#include <Wire.h>
+#include <Preferences.h>
+#include <WiFi.h>
+#include <WebServer.h>
+#include <LittleFS.h>
+#include <esp_random.h>
+#include <esp_partition.h>
+#include <Chirale_TensorFlowLite.h>
+#include "../final/main.cpp"

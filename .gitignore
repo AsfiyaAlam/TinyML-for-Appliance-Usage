@@ -1,0 +1,48 @@
+# Local toolchains, Python environments, and downloaded dependencies
+.tools/
+.venv/
+.iai_project/
+__pycache__/
+*.py[cod]
+
+# Local agent/cloud configuration
+.agents/
+.codex/
+.aws/
+
+# PlatformIO generated files
+.pio/
+.vscode/c_cpp_properties.json
+.vscode/launch.json
+
+# Generated exports and local lint cache
+/data/hostel/hostel_events.zip
+/dist/
+.ruff_cache/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+secrets.*
+
+# Local source datasets
+data/raw/
+
+# Private deployment configuration and local working copies
+/platformio.local.ini
+/.local/
+/data/synthetic/
+*.bin
+*.elf
+*.map
+*.log
+*.pem
+*.key
+~$*
+.~lock.*
+.DS_Store
+Thumbs.db
+
+# Local documentation and reports
+/docs/

@@ -1,0 +1,39 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "PlatformIO: Build",
+            "type": "process",
+            "command": "${workspaceFolder}/.iai_project/bin/pio",
+            "args": ["run"],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {"PLATFORMIO_CORE_DIR": "${workspaceFolder}/.tools/platformio"}
+            },
+            "group": {"kind": "build", "isDefault": true},
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "PlatformIO: Upload",
+            "type": "process",
+            "command": "${workspaceFolder}/.iai_project/bin/pio",
+            "args": ["run", "--target", "upload"],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {"PLATFORMIO_CORE_DIR": "${workspaceFolder}/.tools/platformio"}
+            },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "PlatformIO: Serial Monitor",
+            "type": "process",
+            "command": "${workspaceFolder}/.iai_project/bin/pio",
+            "args": ["device", "monitor", "--environment", "dashboard"],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {"PLATFORMIO_CORE_DIR": "${workspaceFolder}/.tools/platformio"}
+            },
+            "problemMatcher": []
+        }
+    ]
+}

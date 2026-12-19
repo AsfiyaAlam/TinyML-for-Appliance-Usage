@@ -1,0 +1,2 @@
+# PlatformIO tooling. ML dependencies are in ml/hostel/requirements.txt.
+platformio==6.2.0

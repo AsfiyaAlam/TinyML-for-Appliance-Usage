@@ -1,0 +1,10 @@
+device,split,rows,starts,eligible,positive_windows
+light,train,16128,95,11462,1140
+light,validation,4032,26,2693,312
+light,test,4032,24,2727,288
+charger,train,16128,100,14360,1200
+charger,validation,4032,24,3611,288
+charger,test,4032,24,3571,288
+kettle,train,16128,92,16012,1104
+kettle,validation,4032,19,3999,228
+kettle,test,4032,28,3992,336

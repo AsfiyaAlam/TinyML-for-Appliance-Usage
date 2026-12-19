@@ -1,0 +1,65 @@
+{
+  "inputs": [
+    "time_sin",
+    "time_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "weekend",
+    "has_class",
+    "departure_in_3h",
+    "kettle_used_since_0400",
+    "ldr_dark",
+    "motion_age",
+    "motion_count_15m",
+    "motion_resumed",
+    "history_days",
+    "light_on",
+    "light_start_age",
+    "light_off_age",
+    "light_starts_24h",
+    "light_usual_hour",
+    "charger_on",
+    "charger_start_age",
+    "charger_off_age",
+    "charger_starts_24h",
+    "charger_usual_hour",
+    "kettle_on",
+    "kettle_start_age",
+    "kettle_off_age",
+    "kettle_starts_24h",
+    "kettle_usual_hour"
+  ],
+  "targets": [
+    "light_start_next_60min",
+    "charger_start_next_60min",
+    "kettle_start_next_60min"
+  ],
+  "horizon_seconds": 3600,
+  "timezone": "Asia/Karachi",
+  "source": "hostel_synthetic_events",
+  "source_sha256": {
+    "hostel_84days_5min.csv": "051204eb9d4fcde9bd0f91f93f504856591bddff3c9fc94e14bb8d834287324a",
+    "switch_events.csv": "d7f612162d7e932ce779368e00d1776023b9426201c9701bc6827e66ee4fa95b",
+    "scenario.csv": "2a40bf851d03c190bd03fad9e1c66e023c7955c22d38528a3169c349607bdedf"
+  },
+  "selected": "hostel_activation",
+  "thresholds": [
+    0.79,
+    0.79,
+    0.83
+  ],
+  "parameters": 8567,
+  "trainable_parameters": 6595,
+  "layers": [
+    28,
+    68,
+    64,
+    32,
+    3
+  ],
+  "epoch": 8,
+  "basis": 2,
+  "weighted": true,
+  "seed": 42,
+  "training_sha256": "90ab031f521128a9a4c7c8ad77bac5ad8c51aa9c1c27649257fa0097862d1cfc"
+}
